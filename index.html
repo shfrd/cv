@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id" =""="" =""><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=794, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>CV - SAMSUL HARIYADI</title>
+  <style>
+    /* Reset & Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #525659;
+      color: #000000;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 12px;
+      line-height: 1.35;
+      padding: 20px 0;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: auto;
+    }
+    
+    /* Viewport Lock Container - Exact A4 Width (794px at 96dpi) */
+    #viewport-wrapper {
+      width: 794px;
+      min-width: 794px;
+      max-width: 794px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    #cv-container {
+      width: 794px;
+      min-height: 1123px;
+      background: #ffffff;
+      padding: 40px 48px;
+      position: relative;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transform-origin: top center;
+      /* transition removed - no auto-scaling */
+    }
+
+
+    /* Typography & Layout */
+    .name-heading {
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+      letter-spacing: 0.5px;
+      color: #000000;
+    }
+    .contact-info {
+      font-size: 12px;
+      color: #000000;
+      margin-bottom: 6px;
+    }
+    .contact-info a {
+      color: #0563c1;
+      text-decoration: underline;
+    }
+    .header-table {
+      margin-top: 10px;
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 4px;
+    }
+    .header-table td {
+      vertical-align: top;
+    }
+    .header-left {
+      width: 100%;
+      padding-right: 10px;
+    }
+    .header-right {
+      width: 110px;
+    }
+    .photo-box {
+      width: 108px;
+      height: 140px;
+      border: 2px solid #000000;
+      border-radius: 0;
+      overflow: hidden;
+      background-color: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .divider-line {
+      border: none;
+      border-top: 1px solid #000000;
+      margin-top: 2px;
+      width: 100%;
+    }
+    
+    .section-title {
+      font-size: 13.5px;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-top: 8px;
+      margin-bottom: 5px;
+      color: #000000;
+      letter-spacing: 0.3px;
+    }
+    .summary-text {
+      text-align: justify;
+      margin-bottom: 12px;
+    }
+    
+    /* Job Experience & Lists */
+    .job-item {
+      margin-bottom: 8px;
+    }
+    .job-header {
+      font-weight: bold;
+      margin-bottom: 2px;
+    }
+    
+    /* Bullet points with hanging indent to guarantee 100% exact layout */
+    .bullet-row {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 2px;
+      padding-left: 6px;
+    }
+    .bullet-symbol {
+      width: 16px;
+      flex-shrink: 0;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      line-height: 16px;
+    }
+    .bullet-content {
+      flex-grow: 1;
+      text-align: justify;
+    }
+    .bullet-content a {
+      color: #0563c1;
+      text-decoration: underline;
+    }
+    
+    .education-item {
+      margin-bottom: 5px;
+    }
+    .certifications-box {
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .portfolio-footer {
+      margin-top: 4px;
+      padding-left: 6px;
+    }
+
+    /* Animated glowing border for CV buttons (effect borrowed from portfolio) */
+    @keyframes cvGlowRotate {
+      100% { transform: rotate(360deg); }
+    }
+    .cv-btn-glow {
+      position: relative;
+      display: inline-block;
+      padding: 3px;
+      border-radius: 7px;
+      overflow: hidden;
+      text-decoration: none;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .cv-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 7px;
+      filter: blur(1.2px);
+      animation: cvGlowRotate 2s linear infinite;
+    }
+    .cv-ring-navy {
+      background: conic-gradient(from 0deg, rgba(64,64,255,0) 0deg, rgba(64,64,255,0) 295deg, #8a8aff 340deg, #ffffff 358deg, #8a8aff 365deg, rgba(64,64,255,0) 375deg);
+    }
+    .cv-ring-green {
+      background: conic-gradient(from 0deg, rgba(34,197,94,0) 0deg, rgba(34,197,94,0) 295deg, #7dffa0 340deg, #eafff0 358deg, #7dffa0 365deg, rgba(34,197,94,0) 375deg);
+    }
+    .cv-inner {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+      border-radius: 4px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .cv-inner-navy { background-color: #000080; color: #ffffff; padding: 5px 14px; box-shadow: 0 0 10px #4040ff80; }
+    .cv-inner-green { background-color: #008000; color: #ffffff; padding: 5px 14px; box-shadow: 0 0 10px #22c55e80; }
+    .cv-inner-sm { padding: 3px 10px; font-weight: 500; }
+  </style>
+<style id="vvvebjs-styles">#cv-container > .header-table > tbody > tr > .header-left {
+	position: relative;
+}
+
+#cv-container > .header-table > tbody > tr > .header-left > .contact-info {
+	font-size: 13px;
+}
+
+</style></head>
+<body>
+  <div id="viewport-wrapper" style="height: auto;">
+    <div id="cv-container" style="transform: none; transition: none !important;">
+      
+      <!-- HEADER WITH PHOTO -->
+      <table class="header-table">
+        <tbody><tr>
+          <td class="header-left">
+            <div class="name-heading" style="font-size: 15px;"><br>SAMSUL HARIYADI<br></div>
+            <div class="name-buttons" style="margin-top: 6px; margin-bottom: 8px;">
+              <a href="https://idrooted7-coder.github.io/portofolio/" target="_blank" class="cv-btn-glow" style="margin-right: 8px;"><span class="cv-ring cv-ring-navy"></span><span class="cv-inner cv-inner-navy">LIHAT PORTFOLIO</span></a>
+              <a href="https://wa.me/628133193313" target="_blank" class="cv-btn-glow"><span class="cv-ring cv-ring-green"></span><span class="cv-inner cv-inner-green">WHATSAPP</span></a>
+            </div>
+            <div class="contact-info">
+              Sidoarjo, Indonesia | +628133193313 | <a href="mailto:abuelshanum@gmail.com">abuelshanum@gmail.com</a> | <a href="https://idrooted7-coder.github.io/portofolio/" target="_blank">https://idrooted7-coder.github.io/portofolio/</a>
+            </div>
+            <hr class="divider-line">
+          </td>
+          <td class="header-right">
+            <div class="photo-box">
+              <img src="data:image/jpeg;base64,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" alt="Foto SAMSUL HARIYADI">
+            </div>
+          </td>
+        </tr>
+      </tbody></table>
+
+      <!-- RINGKASAN PROFESIONAL -->
+      <div class="section-title" style="margin-top: 4px;">RINGKASAN PROFESIONAL</div>
+      <div class="summary-text">
+        Profesional yang berorientasi pada hasil dengan total pengalaman kerja selama 11 tahun di industri (PT. Japfa Comfeed Indonesia, Tbk). Memiliki rekam jejak yang kuat dalam <i>Production Planning</i> dan <i>Human Resources/General Affairs</i>. Terbiasa bekerja dengan ritme cepat dan target yang terukur untuk mendukung efisiensi operasional perusahaan.
+      </div>
+
+      <!-- PENGALAMAN KERJA -->
+      <div class="section-title">PENGALAMAN KERJA</div>
+      
+        <div class="job-item">
+          <div class="job-header">PT. BUMEN REDJA ABADI | Sales Eksekutif | November 2025 – Maret 2026</div>
+          
+            <div class="bullet-row">
+              <div class="bullet-symbol">•</div>
+              <div class="bullet-content">Penerapan digital marketing berbasis bahasa pemrograman, <b>Agentic Artificial Intelligent (AI Agent)</b> untuk <i>Lead Generation, Funneling, Market Research</i>, strategi &amp; analisa.</div>
+            </div>
+          
+            <div class="bullet-row">
+              <div class="bullet-symbol">•</div>
+              <div class="bullet-content">Mengembangkan tools marketing untuk memudahkan dalam menjangkau konsumen (saya sertakan portofolio contoh dibawah).</div>
+            </div>
+          
+            <div class="bullet-row">
+              <div class="bullet-symbol">•</div>
+              <div class="bullet-content">Pelayanan konsumen (<i>basic salesmanship</i>), memelihara hubungan baik dengan konsumen dan calon konsumen.</div>
+            </div>
+          
+        </div>
+      
+        <div class="job-item">
+          <div class="job-header">PT. JAPFA COMFEED INDONESIA, TBK | HR &amp; GA Staff | 2021 – 2024</div>
+          
+            <div class="bullet-row">
+              <div class="bullet-symbol">•</div>
+              <div class="bullet-content">Supporting operasional <i>Human Resource &amp; General Affairs</i>, mengembangkan fungsi manajemen SDM, payroll, pekerjaan umum, humas, perijinan dan hubungan Industrial</div>
+            </div>
+          
+            <div class="bullet-row">
+              <div class="bullet-symbol">•</div>
+              <div class="bullet-content">Bertanggung jawab atas pemeliharaan fasilitas perusahaan dan koordinasi dengan berbagai departemen internal.</div>
+            </div>
+          
+            <div class="bullet-row">
+              <div class="bullet-symbol">•</div>
+              <div class="bullet-content">Memastikan kepatuhan terhadap regulasi ketenagakerjaan, industrial dan kebijakan internal perusahaan.</div>
+            </div>
+          
+        </div>
+      
+        <div class="job-item">
+          <div class="job-header">PT. JAPFA COMFEED INDONESIA, TBK | Production Planning Service Staff | 2013 – 2021</div>
+          
+            <div class="bullet-row">
+              <div class="bullet-symbol">•</div>
+              <div class="bullet-content">Pembentukan sistem dan pengawalan SOP pada plant baru dengan berbagai tantangan hingga stabil.</div>
+            </div>
+          
+            <div class="bullet-row">
+              <div class="bullet-symbol">•</div>
+              <div class="bullet-content">Kecepatan dan ketepatan reporting hingga analisis mendalam laporan produksi sebagai acuan management dalam pengambilan keputusan.</div>
+            </div>
+          
+            <div class="bullet-row">
+              <div class="bullet-symbol">•</div>
+              <div class="bullet-content">Implementasi ERP pada sistem perusahaan, mengembangkan pengkodean berbasis bahasa pemrograman untuk efisiensi waktu pengerjaan.</div>
+            </div>
+          
+        </div>
+      
+        <div class="job-item">
+          <div class="job-header">PT. SIDO AGUNG GROUP | Petugas Penyuluh Lapangan | 2012 – 2013</div>
+          
+            <div class="bullet-row">
+              <div class="bullet-symbol">•</div>
+              <div class="bullet-content">Menjalankan fungsi untuk meneruskan rantai supervisi dari perusahaan ke peternak mitra.</div>
+            </div>
+          
+            <div class="bullet-row">
+              <div class="bullet-symbol">•</div>
+              <div class="bullet-content">Perencanaan, penjadwalan dan pengawalan aset yang menjadi objek kerjasama dengan mitra.</div>
+            </div>
+          
+        </div>
+      
+
+      <!-- PENDIDIKAN -->
+      <div class="section-title">PENDIDIKAN</div>
+      <div class="education-item"><b>Universitas Terbuka | Akuntansi | </b><b>2017</b> not certified – sponsored by Head of PPS (PT . Japfa Comfeed Indonesia, Tbk)</div><div class="education-item"><b>SMK Negeri 1 Pujon | Agribisnis Ternak Ruminansia | 2012</b></div>
+
+      <!-- SERTIFIKASI -->
+      <div class="section-title">SERTIFIKASI</div>
+      <div class="certifications-box">
+        <b>K3LH</b> (Japfa) | <b>5S</b> (Japfa) | <b>Gemba Kaizen</b> (Japfa) | <b>Effective Leadership &amp; Positif Decision Making</b> (Japfa) | <b>SAP-ERP</b> (Japfa) | <b>English</b> (WE Kampung Inggris Pare) | <b>AI Generative</b> (NVIDIA)
+      </div>
+
+      <!-- PORTOFOLIO (CONTOH PROJECT) -->
+      <div class="section-title">PORTOFOLIO (CONTOH PROJECT)</div>
+      
+        <div class="bullet-row">
+          <div class="bullet-symbol">•</div>
+          <div class="bullet-content"><span class="cv-btn-glow" role="button" tabindex="0" style="cursor:pointer;"><span class="cv-ring cv-ring-navy"></span><span class="cv-inner cv-inner-navy cv-inner-sm">🔗 LIHAT PROJECT</span></span> | Aplikasi Android untuk CRM Semi Otomatis.
+          </div>
+        </div>
+      
+        <div class="bullet-row">
+          <div class="bullet-symbol">•</div>
+          <div class="bullet-content"><span class="cv-btn-glow" role="button" tabindex="0" style="cursor:pointer;"><span class="cv-ring cv-ring-navy"></span><span class="cv-inner cv-inner-navy cv-inner-sm">🔗 LIHAT PROJECT</span></span> | Aplikasi Android (Keyboard Marketing) untuk posting ke media sosial.
+          </div>
+        </div>
+      
+        <div class="bullet-row">
+          <div class="bullet-symbol">•</div>
+          <div class="bullet-content"><span class="cv-btn-glow" role="button" tabindex="0" style="cursor:pointer;"><span class="cv-ring cv-ring-navy"></span><span class="cv-inner cv-inner-navy cv-inner-sm">🔗 LIHAT PROJECT</span></span> | Editor Visual Produk berbasis arsitektur dari FLUX – Black Forrest Lab.
+          </div>
+        </div>
+      
+        <div class="bullet-row">
+          <div class="bullet-symbol">•</div>
+          <div class="bullet-content"><span class="cv-btn-glow" role="button" tabindex="0" style="cursor:pointer;"><span class="cv-ring cv-ring-navy"></span><span class="cv-inner cv-inner-navy cv-inner-sm">🔗 LIHAT PROJECT</span></span> | Koleksi dataset kebiasaan manusia di layar ponsel (aktifitas marketing) untuk dipelajari otak AI khusus (alat otomasi yang sedang saya kembangkan).
+          </div>
+        </div>
+      
+      <div class="portfolio-footer">
+        - dan cukup banyak project lain yang saya kerjakan secara anonymous ataupun privat untuk klien guna berbagai keperluan.
+      </div>
+
+      <!-- PENGALAMAN INFORMAL LAIN -->
+      <div class="section-title" style="margin-top: 8px;">PENGALAMAN INFORMAL LAIN</div>
+      
+        <div class="bullet-row">
+          <div class="bullet-symbol">•</div>
+          <div class="bullet-content">Produsen &amp; Distributor Tusuk Sate, Malang | 2021 - 2024</div>
+        </div>
+      
+        <div class="bullet-row">
+          <div class="bullet-symbol">•</div>
+          <div class="bullet-content">Export Komoditi tujuan Vietnam | 2023</div>
+        </div>
+      
+        <div class="bullet-row">
+          <div class="bullet-symbol">•</div>
+          <div class="bullet-content">Vendor Bahan Kimia B2B, Surabaya | 2024 - 2025</div>
+        </div>
+      
+        <div class="bullet-row">
+          <div class="bullet-symbol">•</div>
+          <div class="bullet-content">Freelance Full Stack Developer (IT), Digital Marketing | 2024 - Sekarang</div>
+        </div>
+      
+
+    </div>
+  </div>
+
+  <!-- Auto-scaling completely removed - fixed 794px layout always -->
+
+
+</body></html>
