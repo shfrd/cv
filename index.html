@@ -1,28 +1,77 @@
 <!DOCTYPE html>
-<html lang="id"><head>
+<html lang="en" =""="" =""><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=794">
   <title>CV - SAMSUL HARIYADI</title>
   <style>
-    /* Reset & Base Styles */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background-color: #525659;
       color: #000000;
       font-family: 'Times New Roman', Times, serif;
       font-size: 12px;
-      line-height: 1.35;
+      line-height: 1.4;
       padding: 20px 0;
       margin: 0;
       min-height: 100vh;
       overflow-x: auto;
     }
-    
-    /* Viewport Lock Container - Exact A4 Width (794px at 96dpi) */
+    /* Language toggle - LEFT top within margin */
+    .lang-toggle {
+      position: absolute;
+      top: 16px;
+      left: 48px;
+      z-index: 1000;
+      display: flex;
+      gap: 4px;
+      background: rgba(0,0,0,0.08);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 12px;
+      align-items: center;
+    }
+    .lang-btn {
+      padding: 4px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: bold;
+      background: transparent;
+      color: #888;
+      transition: all 0.2s;
+    }
+    .lang-btn.active {
+      background: #ffffff;
+      color: #000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .lang-btn:hover:not(.active) {
+      background: rgba(255,255,255,0.25);
+      color: #fff;
+    }
+    .lang-en, .lang-id { display: none !important; }
+    body.show-en .lang-en { display: inline !important; }
+    body.show-en div.lang-en { display: block !important; }
+    body.show-en hr.lang-en { display: block !important; }
+    body.show-id .lang-id { display: inline !important; }
+    body.show-id div.lang-id { display: block !important; }
+    body.show-id hr.lang-id { display: block !important; }
+    /* CRITICAL: Bullet rows must be flex (bullet + content side by side) */
+    /* Job items must be block (children stack vertically) */
+    body.show-en div.bullet-row.lang-en,
+    body.show-id div.bullet-row.lang-id {
+      display: flex !important;
+    }
+    body.show-en div.job-item.lang-en,
+    body.show-id div.job-item.lang-id {
+      display: block !important;
+    }
+    /* Also ensure bullet sub-elements stay inline within flex row */
+    body.show-en div.bullet-row.lang-en div,
+    body.show-id div.bullet-row.lang-id div {
+      display: block !important;
+    }
     #viewport-wrapper {
       width: 794px;
       min-width: 794px;
@@ -33,55 +82,35 @@
       width: 794px;
       min-height: 1123px;
       background: #ffffff;
-      padding: 40px 48px;
+      padding: 40px 48px 36px 48px;
       position: relative;
       box-shadow: 0 4px 15px rgba(0,0,0,0.3);
       transform-origin: top center;
-      /* transition removed - no auto-scaling */
-    }
-
-
-    /* Typography & Layout */
-    .name-heading {
-      font-size: 12px;
-      font-weight: bold;
-      text-transform: uppercase;
-      margin-bottom: 5px;
-      letter-spacing: 0.5px;
-      color: #000000;
-    }
-    .contact-info {
-      font-size: 12px;
-      color: #000000;
-      margin-bottom: 6px;
-    }
-    .contact-info a {
-      color: #0563c1;
-      text-decoration: underline;
     }
     .header-table {
-      margin-top: 10px;
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 4px;
+      margin-bottom: 8px;
     }
     .header-table td {
-      vertical-align: top;
+      vertical-align: middle;
     }
     .header-left {
-      width: 100%;
-      padding-right: 10px;
+      width: auto;
+      padding-right: 14px;
     }
     .header-right {
       width: 110px;
+      text-align: right;
+      padding-left: 8px;
     }
     .photo-box {
-      width: 108px;
-      height: 140px;
-      border: 2px solid #000000;
-      border-radius: 0;
+      width: 100px;
+      height: 125px;
+      border: 2px solid #222;
+      border-radius: 4px;
       overflow: hidden;
-      background-color: #f0f0f0;
+      background-color: #f5f5f5;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -91,80 +120,114 @@
       height: 100%;
       object-fit: cover;
     }
-    .divider-line {
-      border: none;
-      border-top: 1px solid #000000;
-      margin-top: 2px;
-      width: 100%;
-    }
-    
-    .section-title {
-      font-size: 13.5px;
+    .name-heading {
+      font-size: 22px;
       font-weight: bold;
       text-transform: uppercase;
-      margin-top: 8px;
+      letter-spacing: 2px;
+      color: #111;
       margin-bottom: 5px;
-      color: #000000;
-      letter-spacing: 0.3px;
+      line-height: 1.15;
+    }
+    .name-buttons {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 6px;
+      align-items: center;
+    }
+    .contact-info {
+      font-size: 11px;
+      color: #333;
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+    .contact-info a {
+      color: #0563c1;
+      text-decoration: underline;
+    }
+    .divider-line {
+      border: none;
+      border-top: 1px solid #333;
+      margin-top: 4px;
+      margin-bottom: 5px;
+      width: 100%;
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-top: 6px;
+      margin-bottom: 4px;
+      color: #111;
+      letter-spacing: 0.5px;
     }
     .summary-text {
       text-align: justify;
-      margin-bottom: 12px;
+      margin-bottom: 6px;
+      line-height: 1.4;
     }
-    
-    /* Job Experience & Lists */
     .job-item {
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .job-header {
       font-weight: bold;
-      margin-bottom: 2px;
+      font-size: 12px;
+      margin-bottom: 3px;
+      color: #111;
     }
-    
-    /* Bullet points with hanging indent to guarantee 100% exact layout */
+    /* Bullet rows - aligned with text */
     .bullet-row {
       display: flex;
-      align-items: flex-start;
+      align-items: baseline;
       margin-bottom: 2px;
-      padding-left: 6px;
+      padding-left: 0;
+      line-height: 1.45;
     }
     .bullet-symbol {
-      width: 16px;
+      width: 14px;
+      min-width: 14px;
       flex-shrink: 0;
       font-family: Arial, sans-serif;
-      font-size: 12px;
-      line-height: 16px;
+      font-size: 13px;
+      color: #222;
+      margin-right: 2px;
+      line-height: 1.45;
+      padding-top: 1px;
     }
     .bullet-content {
       flex-grow: 1;
       text-align: justify;
+      line-height: 1.45;
     }
     .bullet-content a {
       color: #0563c1;
       text-decoration: underline;
     }
-    
     .education-item {
-      margin-bottom: 5px;
+      margin-bottom: 4px;
+      line-height: 1.45;
     }
     .certifications-box {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       line-height: 1.5;
     }
+    /* Portfolio footer aligned with bullets */
     .portfolio-footer {
-      margin-top: 4px;
-      padding-left: 6px;
+      margin-top: 3px;
+      padding-left: 16px;
+      font-size: 11px;
+      color: #444;
+      font-style: italic;
+      line-height: 1.45;
     }
-
-    /* Animated glowing border for CV buttons (effect borrowed from portfolio) */
     @keyframes cvGlowRotate {
       100% { transform: rotate(360deg); }
     }
     .cv-btn-glow {
       position: relative;
       display: inline-block;
-      padding: 3px;
-      border-radius: 7px;
+      padding: 2px;
+      border-radius: 6px;
       overflow: hidden;
       text-decoration: none;
       vertical-align: middle;
@@ -173,8 +236,8 @@
     .cv-ring {
       position: absolute;
       inset: 0;
-      border-radius: 7px;
-      filter: blur(1.2px);
+      border-radius: 6px;
+      filter: blur(1px);
       animation: cvGlowRotate 2s linear infinite;
     }
     .cv-ring-navy {
@@ -187,41 +250,55 @@
       position: relative;
       z-index: 1;
       display: inline-block;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: bold;
       letter-spacing: 0.3px;
       border-radius: 4px;
       text-decoration: none;
       white-space: nowrap;
     }
-    .cv-inner-navy { background-color: #000080; color: #ffffff; padding: 5px 14px; box-shadow: 0 0 10px #4040ff80; }
-    .cv-inner-green { background-color: #008000; color: #ffffff; padding: 5px 14px; box-shadow: 0 0 10px #22c55e80; }
-    .cv-inner-sm { padding: 3px 10px; font-weight: 500; }
-  </style>
-<style id="vvvebjs-styles">#cv-container > .header-table > tbody > tr > .header-left {
-	position: relative;
-}
+    .cv-inner-navy {
+      background-color: #000080;
+      color: #ffffff;
+      padding: 4px 12px;
+      box-shadow: 0 0 8px #4040ff60;
+    }
+    .cv-inner-green {
+      background-color: #008000;
+      color: #ffffff;
+      padding: 4px 12px;
+      box-shadow: 0 0 8px #22c55e60;
+    }
+    .cv-inner-sm {
+      padding: 3px 10px;
+      font-weight: 600;
+      font-size: 10px;
+    }
+  </style><style id="vvvebjs-styles"></style></head>
+<body class="show-en">
 
-#cv-container > .header-table > tbody > tr > .header-left > .contact-info {
-	font-size: 13px;
-}
-
-</style></head>
-<body>
-  <div id="viewport-wrapper" style="height: auto;">
-    <div id="cv-container" style="transform: none; transition: none !important;">
-      
-      <!-- HEADER WITH PHOTO -->
-      <table class="header-table">
+  <div id="viewport-wrapper">
+    <div id="cv-container">
+      <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('en',this)">🇬🇧 EN</button>
+        <button class="lang-btn" onclick="setLang('id',this)">🇮🇩 ID</button>
+      </div>      <table class="header-table">
         <tbody><tr>
           <td class="header-left">
-            <div class="name-heading" style="font-size: 15px;"><br>SAMSUL HARIYADI<br></div>
-            <div class="name-buttons" style="margin-top: 6px; margin-bottom: 8px;">
-              <a href="https://idrooted7-coder.github.io/portofolio/" target="_blank" class="cv-btn-glow" style="margin-right: 8px;"><span class="cv-ring cv-ring-navy"></span><span class="cv-inner cv-inner-navy">🔗 LIHAT PORTFOLIO</span></a>
-              <a href="https://wa.me/628133193313" target="_blank" class="cv-btn-glow"><span class="cv-ring cv-ring-green"></span><span class="cv-inner cv-inner-green">WHATSAPP</span></a>
+            <div class="name-heading" style="font-size: 15px;">SAMSUL HARIYADI</div>
+            <div class="name-buttons">
+              <a href="https://shfrd.github.io/pf/" target="_blank" class="cv-btn-glow">
+                <span class="cv-ring cv-ring-navy"></span>
+                <span class="cv-inner cv-inner-navy lang-en" style="font-size: 16px;">🔗 <span style="font-size: 12px;">VIEW</span> <span style="font-size: 12px;">PORTFOLIO</span></span>
+                <span class="cv-inner cv-inner-navy lang-id" style="font-size: 13px;">🔗 LIHAT PORTFOLIO</span>
+              </a>
+              <a href="https://wa.me/628133193313" target="_blank" class="cv-btn-glow">
+                <span class="cv-ring cv-ring-green"></span>
+                <span class="cv-inner cv-inner-green" style="font-size: 12px;">WHATSAPP</span>
+              </a>
             </div>
             <div class="contact-info">
-              Sidoarjo, Indonesia | +628133193313 | <a href="mailto:abuelshanum@gmail.com">abuelshanum@gmail.com</a> | <a href="https://idrooted7-coder.github.io/portofolio/" target="_blank">https://idrooted7-coder.github.io/portofolio/</a>
+              Sidoarjo, Indonesia &nbsp;|&nbsp; +628133193313 &nbsp;|&nbsp; <a href="mailto:abuelshanum@gmail.com">abuelshanum@gmail.com</a> &nbsp;|&nbsp; <a href="https://shfrd.github.io/pf/" target="_blank">shfrd.github.io/pf</a>
             </div>
             <hr class="divider-line">
           </td>
@@ -232,167 +309,104 @@
           </td>
         </tr>
       </tbody></table>
-
-      <!-- RINGKASAN PROFESIONAL -->
-      <div class="section-title" style="margin-top: 4px;">RINGKASAN PROFESIONAL</div>
-      <div class="summary-text">
-        Profesional yang berorientasi pada hasil dengan total pengalaman kerja selama 11 tahun di industri (PT. Japfa Comfeed Indonesia, Tbk). Memiliki rekam jejak yang kuat dalam <i>Production Planning</i> dan <i>Human Resources/General Affairs</i>. Terbiasa bekerja dengan ritme cepat dan target yang terukur untuk mendukung efisiensi operasional perusahaan.
-      </div>
+      <div class="section-title lang-en">EXECUTIVE SUMMARY</div>
+      <div class="summary-text lang-en">Results-oriented professional with 11 years of continuous experience in the industry (PT. Japfa Comfeed Indonesia, Tbk). Proven track record in Production Planning and Human Resources/General Affairs. Adept at thriving in fast-paced environments and driving measurable targets to optimize operational effectiveness and corporate efficiency.</div>
+      <div class="section-title lang-id">RINGKASAN EKSEKUTIF</div>
+      <div class="summary-text lang-id">Profesional yang berorientasi pada hasil dengan total pengalaman kerja selama 11 tahun di industri konsisten (PT. Japfa Comfeed Indonesia, Tbk). Memiliki rekam jejak yang kuat dalam Production Planning dan Human Resources/General Affairs. Terbiasa bekerja dengan ritme cepat dan target yang terukur untuk mendukung efektifitas dan efisiensi operasional perusahaan.</div>
       <hr class="divider-line">
-
-      <!-- PENGALAMAN KERJA -->
-      <div class="section-title">PENGALAMAN KERJA</div>
-      
-        <div class="job-item">
-          <div class="job-header">PT. BUMEN REDJA ABADI | Sales Eksekutif | November 2025 – Maret 2026</div>
-          
-            <div class="bullet-row">
-              <div class="bullet-symbol">•</div>
-              <div class="bullet-content">Penerapan digital marketing berbasis bahasa pemrograman, <b>Agentic Artificial Intelligent (AI Agent)</b> untuk <i>Lead Generation, Funneling, Market Research</i>, strategi &amp; analisa.</div>
-            </div>
-          
-            <div class="bullet-row">
-              <div class="bullet-symbol">•</div>
-              <div class="bullet-content">Mengembangkan tools marketing untuk memudahkan dalam menjangkau konsumen (saya sertakan portofolio contoh dibawah).</div>
-            </div>
-          
-            <div class="bullet-row">
-              <div class="bullet-symbol">•</div>
-              <div class="bullet-content">Pelayanan konsumen (<i>basic salesmanship</i>), memelihara hubungan baik dengan konsumen dan calon konsumen.</div>
-            </div>
-          
-        </div>
-      
-        <div class="job-item">
-          <div class="job-header">PT. JAPFA COMFEED INDONESIA, TBK | HR &amp; GA Staff | 2021 – 2024</div>
-          
-            <div class="bullet-row">
-              <div class="bullet-symbol">•</div>
-              <div class="bullet-content">Supporting operasional <i>Human Resource &amp; General Affairs</i>, mengembangkan fungsi manajemen SDM, payroll, pekerjaan umum, humas, perijinan dan hubungan Industrial</div>
-            </div>
-          
-            <div class="bullet-row">
-              <div class="bullet-symbol">•</div>
-              <div class="bullet-content">Bertanggung jawab atas pemeliharaan fasilitas perusahaan dan koordinasi dengan berbagai departemen internal.</div>
-            </div>
-          
-            <div class="bullet-row">
-              <div class="bullet-symbol">•</div>
-              <div class="bullet-content">Memastikan kepatuhan terhadap regulasi ketenagakerjaan, industrial dan kebijakan internal perusahaan.</div>
-            </div>
-          
-        </div>
-      
-        <div class="job-item">
-          <div class="job-header">PT. JAPFA COMFEED INDONESIA, TBK | Production Planning Service Staff | 2013 – 2021</div>
-          
-            <div class="bullet-row">
-              <div class="bullet-symbol">•</div>
-              <div class="bullet-content">Pembentukan sistem dan pengawalan SOP pada plant baru dengan berbagai tantangan hingga stabil.</div>
-            </div>
-          
-            <div class="bullet-row">
-              <div class="bullet-symbol">•</div>
-              <div class="bullet-content">Kecepatan dan ketepatan reporting hingga analisis mendalam laporan produksi sebagai acuan management dalam pengambilan keputusan.</div>
-            </div>
-          
-            <div class="bullet-row">
-              <div class="bullet-symbol">•</div>
-              <div class="bullet-content">Implementasi ERP pada sistem perusahaan, mengembangkan pengkodean berbasis bahasa pemrograman untuk efisiensi waktu pengerjaan.</div>
-            </div>
-          
-        </div>
-      
-        <div class="job-item">
-          <div class="job-header">PT. SIDO AGUNG GROUP | Petugas Penyuluh Lapangan | 2012 – 2013</div>
-          
-            <div class="bullet-row">
-              <div class="bullet-symbol">•</div>
-              <div class="bullet-content">Menjalankan fungsi untuk meneruskan rantai supervisi dari perusahaan ke peternak mitra.</div>
-            </div>
-          
-            <div class="bullet-row">
-              <div class="bullet-symbol">•</div>
-              <div class="bullet-content">Perencanaan, penjadwalan dan pengawalan aset yang menjadi objek kerjasama dengan mitra.</div>
-            </div>
-          
-        </div>
-        <hr class="divider-line">
-      
-
-      <!-- PENDIDIKAN -->
-      <div class="section-title">PENDIDIKAN</div>
-      <div class="education-item"><b>Universitas Terbuka | Akuntansi | </b><b>2017</b> not certified – sponsored by Head of PPS (PT . Japfa Comfeed Indonesia, Tbk)</div><div class="education-item"><b>SMK Negeri 1 Pujon | Agribisnis Ternak Ruminansia | 2012</b></div>
-            <hr class="divider-line">
-
-      <!-- SERTIFIKASI -->
-      <div class="section-title">SERTIFIKASI</div>
-      <div class="certifications-box">
-        <b>K3LH</b> (Japfa) | <b>5S</b> (Japfa) | <b>Gemba Kaizen</b> (Japfa) | <b>Effective Leadership &amp; Positif Decision Making</b> (Japfa) | <b>SAP-ERP</b> (Japfa) | <b>English</b> (WE Kampung Inggris Pare) | <b>AI Generative</b> (NVIDIA)
+      <div class="section-title lang-en">PROFESSIONAL EXPERIENCE</div>
+      <div class="job-item lang-en">
+        <div class="job-header">PT. BUMEN REDJA ABADI | Sales Executive | November 2025 – March 2026</div>
+        <div class="bullet-row"><div class="bullet-symbol">•</div><div class="bullet-content">Spearheaded AI Agent-based digital marketing strategies for <i>Lead Generation, Sales Funneling, Market Research</i>, and Data Analysis.</div></div>
+        <div class="bullet-row"><div class="bullet-symbol">•</div><div class="bullet-content">Developed custom marketing tools to effectively reach and engage target consumer segments (portfolio examples included below).</div></div>
+        <div class="bullet-row"><div class="bullet-symbol">•</div><div class="bullet-content">Delivered exceptional customer service through effective communication, establishing a strong foundation for client retention and satisfaction.</div></div>
       </div>
-      <hr class="divider-line">
-
-      <!-- PORTOFOLIO (CONTOH PROJECT) -->
-      <div class="section-title">PORTOFOLIO (CONTOH PROJECT)</div>
-      
-        <div class="bullet-row">
-          <div class="bullet-symbol">•</div>
-          <div class="bullet-content"><a href="https://github.com/idrooted7-coder/Cluster1" target="_blank" class="cv-btn-glow" role="button" tabindex="0" style="cursor:pointer;"><span class="cv-ring cv-ring-navy"></span><span class="cv-inner cv-inner-navy cv-inner-sm">🔗 LIHAT PROJECT</span></a> | Aplikasi Android untuk CRM Semi Otomatis.
-          </div>
-        </div>
-      
-        <div class="bullet-row">
-          <div class="bullet-symbol">•</div>
-          <div class="bullet-content"><a href="https://github.com/idrooted7-coder/Keyboard_F" target="_blank" class="cv-btn-glow" role="button" tabindex="0" style="cursor:pointer;"><span class="cv-ring cv-ring-navy"></span><span class="cv-inner cv-inner-navy cv-inner-sm">🔗 LIHAT PROJECT</span></a> | Aplikasi Android (Keyboard Marketing) untuk posting ke media sosial.
-          </div>
-        </div>
-      
-        <div class="bullet-row">
-          <div class="bullet-symbol">•</div>
-          <div class="bullet-content"><a href="https://github.com/idrooted7-coder/Product_BG_Generator" target="_blank" class="cv-btn-glow" role="button" tabindex="0" style="cursor:pointer;"><span class="cv-ring cv-ring-navy"></span><span class="cv-inner cv-inner-navy cv-inner-sm">🔗 LIHAT PROJECT</span></a> | Editor Visual Produk berbasis arsitektur dari FLUX – Black Forrest Lab.
-          </div>
-        </div>
-      
-        <div class="bullet-row">
-          <div class="bullet-symbol">•</div>
-          <div class="bullet-content"><a href="https://github.com/idrooted7-coder/human_behavior_cloner" target="_blank" class="cv-btn-glow" role="button" tabindex="0" style="cursor:pointer;"><span class="cv-ring cv-ring-navy"></span><span class="cv-inner cv-inner-navy cv-inner-sm">🔗 LIHAT PROJECT</span></a> | Koleksi dataset kebiasaan manusia di layar ponsel (aktifitas marketing) untuk dipelajari otak AI khusus (alat otomasi yang sedang saya kembangkan).
-          </div>
-        </div>
-      
-      <div class="portfolio-footer">
-        - dan cukup banyak project lain yang saya kerjakan secara anonymous ataupun privat untuk klien guna berbagai keperluan.
+      <div class="job-item lang-en">
+        <div class="job-header">PT. JAPFA COMFEED INDONESIA, TBK | 2013 – 2024</div>
+        <div class="job-header" style="margin-left: 14px;">Human Resource &amp; General Affairs (HR &amp; GA) | 2021 – 2024</div>
+        <div class="bullet-row"><div class="bullet-symbol">•</div><div class="bullet-content">Directed operational support across HR, General Affairs, and Legal divisions; developed HR management functions, payroll processing, routine general affairs, public relations, permit management, environmental compliance, and industrial relations.</div></div>
+        <div class="bullet-row"><div class="bullet-symbol">•</div><div class="bullet-content">Managed company facility maintenance and coordinated seamlessly with all internal departments to ensure optimal working conditions.</div></div>
+        <div class="bullet-row"><div class="bullet-symbol">•</div><div class="bullet-content">Ensured strict compliance with employment, industrial, trade, and environmental regulations, as well as internal corporate policies.</div></div>
       </div>
-      <hr class="divider-line">
-
-      <!-- PENGALAMAN INFORMAL LAIN -->
-      <div class="section-title" style="margin-top: 8px;">PENGALAMAN INFORMAL LAIN</div>
-      
-        <div class="bullet-row">
-          <div class="bullet-symbol">•</div>
-          <div class="bullet-content">Produsen &amp; Distributor Tusuk Sate, Malang | 2021 - 2024</div>
-        </div>
-      
-        <div class="bullet-row">
-          <div class="bullet-symbol">•</div>
-          <div class="bullet-content">Export Komoditi tujuan Vietnam | 2023</div>
-        </div>
-      
-        <div class="bullet-row">
-          <div class="bullet-symbol">•</div>
-          <div class="bullet-content">Vendor Bahan Kimia B2B, Surabaya | 2024 - 2025</div>
-        </div>
-      
-        <div class="bullet-row">
-          <div class="bullet-symbol">•</div>
-          <div class="bullet-content">Freelance Full Stack Developer (IT), Digital Marketing | 2024 - Sekarang</div>
-        </div>
-        <hr class="divider-line">
-      
-
+      <div class="job-item lang-en">
+        <div class="job-header" style="margin-left: 14px;">Production Planning | 2013 – 2021</div>
+        <div class="bullet-row"><div class="bullet-symbol">•</div><div class="bullet-content">Deeply fundamental understanding and executed advanced implementation of Production Planning (PP) and Material Management (MM) modules utilizing SAP, Oracle, and manual methodologies without reliance on ERP tools.</div></div>
+        <div class="bullet-row"><div class="bullet-symbol">•</div><div class="bullet-content">Formulated and enforced Standard Operating Procedures (SOPs), serving as the core framework for short, medium, and long-term operational planning.</div></div>
+        <div class="bullet-row"><div class="bullet-symbol">•</div><div class="bullet-content">Conducted rapid and highly accurate analysis of production reports to provide actionable insights for management decision-making.</div></div>
+        <div class="bullet-row"><div class="bullet-symbol">•</div><div class="bullet-content">Developed custom programming scripts to automate workflows and significantly improve operational time efficiency.</div></div>
+      </div>
+      <hr class="divider-line lang-en">
+      <div class="section-title lang-id">PENGALAMAN PROFESIONAL</div>
+      <div class="job-item lang-id">
+        <div class="job-header">PT. BUMEN REDJA ABADI | Sales Eksekutif | November 2025 – Maret 2026</div>
+        <div class="bullet-row"><div class="bullet-symbol">•</div><div class="bullet-content">Penerapan digital marketing berbasis bahasa pemrograman AI Agent untuk <i>Lead Generation, Funneling, Market Research</i>, &amp; Data Analysis.</div></div>
+        <div class="bullet-row"><div class="bullet-symbol">•</div><div class="bullet-content">Mengembangkan tools marketing untuk memudahkan dalam menjangkau konsumen relevan (saya sertakan portofolio contoh dibawah).</div></div>
+        <div class="bullet-row"><div class="bullet-symbol">•</div><div class="bullet-content">Penerapan komunikasi efektif dalam pelayanan konsumen sebagai fondasi utama.</div></div>
+      </div>
+      <div class="job-item lang-id">
+        <div class="job-header">PT. JAPFA COMFEED INDONESIA, TBK | 2013 – 2024</div>
+        <div class="job-header" style="margin-left: 14px;">Human Resources &amp; General Affairs (HR &amp; GA) | 2021 – 2024</div>
+        <div class="bullet-row"><div class="bullet-symbol">•</div><div class="bullet-content">Supporting operasional dari sisi Human Resource, General Affairs &amp; Legal, mengembangkan fungsi manajemen SDM, payroll, pekerjaan umum rutin, humas, perijinan, lingkungan dan hubungan Industrial.</div></div>
+        <div class="bullet-row"><div class="bullet-symbol">•</div><div class="bullet-content">Bertanggung jawab atas pemeliharaan fasilitas perusahaan dan koordinasi dengan semua departemen internal.</div></div>
+        <div class="bullet-row"><div class="bullet-symbol">•</div><div class="bullet-content">Memastikan kepatuhan terhadap regulasi ketenagakerjaan, industrial, perdagangan, lingkungan dan kebijakan internal perusahaan.</div></div>
+      </div>
+      <div class="job-item lang-id">
+        <div class="job-header" style="margin-left: 14px;">Production Planning | 2013 – 2021</div>
+        <div class="bullet-row"><div class="bullet-symbol">•</div><div class="bullet-content">Pemahaman fundamental secara mendalam dan implementasi secara Advanced pada modul Production Planning (PP) dan Material Management (MM) baik dalam kerangka SAP, Oracle, atau bahkan jika dihadapkan kondisi manual tanpa bantuan tools ERP apapun.</div></div>
+        <div class="bullet-row"><div class="bullet-symbol">•</div><div class="bullet-content">Pengawalan SOP, jantung perencanaan aktifitas dan kebutuhan jangka pendek, menengah hingga panjang untuk menunjang operasional.</div></div>
+        <div class="bullet-row"><div class="bullet-symbol">•</div><div class="bullet-content">Kecepatan dan ketepatan analisis laporan produksi sebagai acuan management dalam pengambilan keputusan.</div></div>
+        <div class="bullet-row"><div class="bullet-symbol">•</div><div class="bullet-content">Mengembangkan pengkodean berbasis bahasa pemrograman untuk efisiensi waktu pengerjaan.</div></div>
+      </div>
+      <hr class="divider-line lang-id">
+      <div class="section-title lang-en">EDUCATION</div>
+      <div class="education-item lang-en"><b>Universitas Terbuka | Accounting | </b><b>2017</b> not certified – sponsored by Head of Production Planning (PT. Japfa Comfeed Indonesia, Tbk)</div>
+      <div class="education-item lang-en"><b>Pujon 1 Vocational High School | Ruminant Livestock Agribusiness | 2012</b></div>
+      <hr class="divider-line lang-en">
+      <div class="section-title lang-id">PENDIDIKAN</div>
+      <div class="education-item lang-id"><b>Universitas Terbuka | Akuntansi | </b><b>2017</b> not certified – sponsored by Head of Production Planning (PT. Japfa Comfeed Indonesia, Tbk)</div>
+      <div class="education-item lang-id"><b>SMK Negeri 1 Pujon | Agribisnis Ternak Ruminansia | 2012</b></div>
+      <hr class="divider-line lang-id">
+      <div class="section-title lang-en">CERTIFICATION</div>
+      <div class="certifications-box lang-en"><b>Effective Leadership &amp; Positif Decision Making</b> (Japfa) | <b>K3LH - Occupational Health, Safety, and Environment</b> (Japfa) | <b>5S</b> (Japfa) | <b>Gemba Kaizen</b> (Japfa) | <b>SAP / ERP</b> (Japfa) | <b>Oracle / ERP</b> (Japfa) | <b>English</b> (WE Kampung Inggris Pare) | <b>AI Generative &amp; LLM</b> (NVIDIA)</div>
+      <hr class="divider-line lang-en">
+      <div class="section-title lang-id">SERTIFIKASI</div>
+      <div class="certifications-box lang-id"><b>Effective Leadership &amp; Positif Decision Making</b> (Japfa) | <b>K3LH - Occupational Health, Safety, and Environment</b> (Japfa) | <b>5S</b> (Japfa) | <b>Gemba Kaizen</b> (Japfa) | <b>SAP / ERP</b> (Japfa) | <b>Oracle / ERP</b> (Japfa) | <b>English</b> (WE Kampung Inggris Pare) | <b>AI Generative &amp; LLM</b> (NVIDIA)</div>
+      <hr class="divider-line lang-id">
+      <div class="section-title lang-en">SKILLS</div>
+      <div class="certifications-box lang-en"><b>Interpersonal Traits</b><br>Adaptability | Leadership | Problem Solving | Communication | Teamwork | Negotiation | Analytical Thinking | Attention to Detail<br><b>Technical Knowledge</b><br>Office tools | ERP | Supply Chain | Payroll | Personnel | HRIS | AI Engineering | Data Analyst | Web | Programming | Digital Marketing | Ads</div>
+      <hr class="divider-line lang-en">
+      <div class="section-title lang-id">SKILLS</div>
+      <div class="certifications-box lang-id"><b>Interpersonal Traits</b><br>Adaptability | Leadership | Problem Solving | Communication | Teamwork | Negotiation | Analytical Thinking | Attention to Detail<br><b>Technical Knowledge</b><br>Office tools | ERP | Supply Chain | Payroll | Personnel | HRIS | AI Engineering | Data Analyst | Web | Programming | Digital Marketing | Ads</div>
+      <hr class="divider-line lang-id">
+      <div class="section-title lang-en">PORTFOLIO (Marketing Projects)</div>
+      <div class="bullet-row lang-en"><div class="bullet-symbol">•</div><div class="bullet-content">&nbsp;<a href="https://github.com/idrooted7-coder/Keyboard_F" target="_blank" class="cv-btn-glow" role="button" tabindex="0"><span class="cv-ring cv-ring-navy"></span><span class="cv-inner cv-inner-navy cv-inner-sm">🔗 VIEW PROJECT</span></a> | Android App (Marketing Keyboard) designed for streamlined social media posting.</div></div>
+      <div class="bullet-row lang-en"><div class="bullet-symbol">•</div><div class="bullet-content">&nbsp;<a href="https://github.com/idrooted7-coder/Product_BG_Generator" target="_blank" class="cv-btn-glow" role="button" tabindex="0"><span class="cv-ring cv-ring-navy"></span><span class="cv-inner cv-inner-navy cv-inner-sm">🔗 VIEW PROJECT</span></a> | Visual Product Editor powered by FLUX architecture.</div></div>
+      <div class="portfolio-footer lang-en">- Additionally, I have developed numerous other projects anonymously or privately for various clients to fulfill diverse business needs.</div>
+      <hr class="divider-line lang-en">
+      <div class="section-title lang-id">PORTOFOLIO (Contoh )</div>
+      <div class="bullet-row lang-id"><div class="bullet-symbol">•&nbsp;&nbsp;</div><div class="bullet-content"><a href="https://github.com/idrooted7-coder/Keyboard_F" target="_blank" class="cv-btn-glow" role="button" tabindex="0"><span class="cv-ring cv-ring-navy"></span><span class="cv-inner cv-inner-navy cv-inner-sm">🔗 LIHAT PROJECT</span></a> | Aplikasi Android (Keyboard Marketing) untuk posting ke media sosial.</div></div>
+      <div class="bullet-row lang-id"><div class="bullet-symbol">•</div><div class="bullet-content">&nbsp;<a href="https://github.com/idrooted7-coder/Product_BG_Generator" target="_blank" class="cv-btn-glow" role="button" tabindex="0"><span class="cv-ring cv-ring-navy"></span><span class="cv-inner cv-inner-navy cv-inner-sm">🔗 LIHAT PROJECT</span></a> | Editor Visual Produk berbasis arsitektur dari FLUX.</div></div>
+      <div class="portfolio-footer lang-id">- dan cukup banyak project lain yang saya kerjakan secara anonymous ataupun privat untuk klien guna berbagai keperluan.</div>
+      <hr class="divider-line lang-id">
+      <div class="section-title lang-en">ADDITIONAL BUSINESS EXPERIENCE</div>
+      <div class="bullet-row lang-en"><div class="bullet-symbol">•</div><div class="bullet-content">Producer &amp; Distributor of Satay Skewers | 2021 – 2024</div></div>
+      <div class="bullet-row lang-en"><div class="bullet-symbol">•</div><div class="bullet-content">Commodity Export (Destination: Vietnam) | 2023</div></div>
+      <div class="bullet-row lang-en"><div class="bullet-symbol">•</div><div class="bullet-content">B2B Chemical Vendor | 2024 – 2025</div></div>
+      <div class="bullet-row lang-en"><div class="bullet-symbol">•</div><div class="bullet-content">Freelance Full Stack Developer (IT) &amp; Digital Marketer | 2024 – Present</div></div>
+      <hr class="divider-line lang-en">
+      <div class="section-title lang-id">PENGALAMAN INFORMAL LAIN</div>
+      <div class="bullet-row lang-id"><div class="bullet-symbol">•</div><div class="bullet-content">Produsen &amp; Distributor Tusuk Sate | 2021 – 2024</div></div>
+      <div class="bullet-row lang-id"><div class="bullet-symbol">•</div><div class="bullet-content">Export Komoditi tujuan Vietnam | 2023</div></div>
+      <div class="bullet-row lang-id"><div class="bullet-symbol">•</div><div class="bullet-content">Vendor Bahan Kimia B2B | 2024 – 2025</div></div>
+      <div class="bullet-row lang-id"><div class="bullet-symbol">•</div><div class="bullet-content">Freelance Full Stack Developer (IT), Digital Marketing | 2024 - Sekarang</div></div>
+      <hr class="divider-line lang-id">
     </div>
   </div>
-
-  <!-- Auto-scaling completely removed - fixed 794px layout always -->
-
-
+  <script>
+    function setLang(lang, clicked) {
+      document.body.className = "show-" + lang;
+      document.querySelectorAll(".lang-btn").forEach(function(btn) { btn.classList.remove("active"); });
+      clicked.classList.add("active");
+    }
+  </script>
 </body></html>
